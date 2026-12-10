@@ -1,3 +1,18 @@
+//1. Dados do produto
+//Cada produto deverá possuir:
+//Código;
+//Nome;
+//Preço;
+//Quantidade em estoque.
+
+//2. Funcionalidades obrigatórias
+//O sistema deverá apresentar um menu com as seguintes opções:
+//Cadastrar produto: permitir inserir um novo produto.
+//Listar produtos: exibir todos os produtos cadastrados.
+//Atualizar produto: permitir modificar os dados de um produto existente.
+//Excluir produto: remover um produto pelo seu código.
+//Sair: encerrar o programa.
+//Os produtos deverão ser armazenados em uma lista (List<Produto>). Não é necessário utilizar banco de dados.
 
 using System;
 using System.Collections.Generic;
@@ -42,5 +57,61 @@ class Program
                 opcao = 0;
                 continue;
             }
-            
-            
+            switch (opcao)
+            {
+                case 1:
+                    CadastrarProduto();
+                    break;
+
+                case 2:
+                    ListarProdutos();
+                    break;
+
+                case 3:
+                    AtualizarProduto();
+                    break;
+
+                case 4:
+                    ExcluirProduto();
+                    break;
+
+                case 5:
+                    Console.WriteLine("Programa encerrado!");
+                    break;
+
+                default:
+                    Console.WriteLine("Opção inválida!");
+                    break;
+            }
+
+        } while (opcao != 5);
+    }
+
+    static void CadastrarProduto()
+    {
+        Console.Write("\nDigite o código: ");
+        int codigo = int.Parse(Console.ReadLine());
+
+        if (produtos.Exists(p => p.Codigo == codigo))
+        {
+            Console.WriteLine("Já existe um produto com esse código!");
+            return;
+        }
+            Console.Write("Digite o nome: ");
+        string nome = Console.ReadLine();
+
+        Console.Write("Digite o preço: ");
+        double preco = double.Parse(Console.ReadLine());
+
+        Console.Write("Digite a quantidade: ");
+        int quantidade = int.Parse(Console.ReadLine());
+
+        Produto produto = new Produto(codigo, nome, preco, quantidade);
+
+        produtos.Add(produto);
+
+        Console.WriteLine("Produto cadastrado com sucesso!");
+    }
+
+    static void ListarProdutos()
+    
