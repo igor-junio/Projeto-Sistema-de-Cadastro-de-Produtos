@@ -112,6 +112,64 @@ class Program
 
         Console.WriteLine("Produto cadastrado com sucesso!");
     }
+      static void ListarProdutos()
+    {
+          Console.WriteLine("\n===== PRODUTOS CADASTRADOS =====");
 
-    static void ListarProdutos()
-    
+        if (produtos.Count == 0)
+        {
+            Console.WriteLine("Nenhum produto cadastrado.");
+            return;
+        }
+
+        foreach (Produto produto in produtos)
+        {
+            Console.WriteLine("-----------------------------");
+            Console.WriteLine("Código: " + produto.Codigo);
+            Console.WriteLine("Nome: " + produto.Nome);
+            Console.WriteLine("Preço: R$ " + produto.Preco.ToString("F2"));
+            Console.WriteLine("Quantidade: " + produto.Quantidade);
+        }
+    }
+
+    static void AtualizarProduto()
+    {
+        Console.Write("\nDigite o código do produto: ");
+        int codigo = int.Parse(Console.ReadLine());
+
+        Produto produto = produtos.Find(p => p.Codigo == codigo);
+
+        if (produto == null)
+        {
+            Console.WriteLine("Produto não encontrado!");
+            return;
+        }
+     Console.Write("Novo nome: ");
+        produto.Nome = Console.ReadLine();
+
+        Console.Write("Novo preço: ");
+        produto.Preco = double.Parse(Console.ReadLine());
+
+        Console.Write("Nova quantidade: ");
+        produto.Quantidade = int.Parse(Console.ReadLine());
+
+        Console.WriteLine("Produto atualizado com sucesso!");
+    }
+    static void ExcluirProduto()
+    {
+        Console.Write("\nDigite o código do produto: ");
+        int codigo = int.Parse(Console.ReadLine());
+
+        Produto produto = produtos.Find(p => p.Codigo == codigo);
+
+        if (produto == null)
+        {
+            Console.WriteLine("Produto não encontrado!");
+            return;
+        }
+
+        produtos.Remove(produto);
+
+        Console.WriteLine("Produto excluído com sucesso!");
+    }
+}
